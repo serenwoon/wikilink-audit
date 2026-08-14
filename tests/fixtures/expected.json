@@ -1,0 +1,97 @@
+{
+  "note": "픽스처 볼트의 기대값. id는 여기 적지 않고 file·line·raw에서 다시 뽑아 대조한다.",
+  "notice": {
+    "scope": "wikilink only",
+    "recall": "unmeasured",
+    "heading_check": true
+  },
+  "counts": {
+    "links": 24,
+    "resolved": 15,
+    "missing_file": 2,
+    "missing_heading": 2,
+    "missing_block": 1,
+    "ambiguous": 2,
+    "placeholder_excluded": 2,
+    "markdown_links": 2
+  },
+  "findings": [
+    {
+      "file": "index.md",
+      "line": 12,
+      "col": 1,
+      "raw": "[[notes/target#없는 헤딩]]",
+      "target": "notes/target",
+      "heading": "없는 헤딩",
+      "block": null,
+      "reason": "missing_heading",
+      "candidates": ["notes/target.md"]
+    },
+    {
+      "file": "index.md",
+      "line": 13,
+      "col": 1,
+      "raw": "[[notes/target#^nope]]",
+      "target": "notes/target",
+      "heading": null,
+      "block": "nope",
+      "reason": "missing_block",
+      "candidates": ["notes/target.md"]
+    },
+    {
+      "file": "index.md",
+      "line": 14,
+      "col": 1,
+      "raw": "[[없는 파일]]",
+      "target": "없는 파일",
+      "heading": null,
+      "block": null,
+      "reason": "missing_file",
+      "candidates": []
+    },
+    {
+      "file": "index.md",
+      "line": 15,
+      "col": 1,
+      "raw": "[[없는 파일2|보이는 이름]]",
+      "target": "없는 파일2",
+      "heading": null,
+      "block": null,
+      "reason": "missing_file",
+      "candidates": []
+    },
+    {
+      "file": "index.md",
+      "line": 17,
+      "col": 1,
+      "raw": "[[dup]]",
+      "target": "dup",
+      "heading": null,
+      "block": null,
+      "reason": "ambiguous",
+      "candidates": ["archive/dup.md", "notes/dup.md"]
+    },
+    {
+      "file": "index.md",
+      "line": 18,
+      "col": 1,
+      "raw": "[[dup#설계 근거]]",
+      "target": "dup",
+      "heading": "설계 근거",
+      "block": null,
+      "reason": "ambiguous",
+      "candidates": ["archive/dup.md", "notes/dup.md"]
+    },
+    {
+      "file": "index.md",
+      "line": 34,
+      "col": 1,
+      "raw": "[[headings-sample#코드블록 안 헤딩]]",
+      "target": "headings-sample",
+      "heading": "코드블록 안 헤딩",
+      "block": null,
+      "reason": "missing_heading",
+      "candidates": ["headings-sample.md"]
+    }
+  ]
+}

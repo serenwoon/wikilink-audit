@@ -1,0 +1,24 @@
+{
+  "schema": "linkaudit-precision/1",
+  "verdict": "ok",
+  "reported": 408,
+  "withheld": 309,
+  "labeled": 99,
+  "unlabeled_reported": 0,
+  "true_broken": 99,
+  "false_positive": 0,
+  "undetermined": 0,
+  "denominator": 99,
+  "precision_lower": 1.0,
+  "precision_upper": 1.0,
+  "precision_excluding_unknown": 1.0,
+  "denominator_excluding_unknown": 99,
+  "meta": {
+    "vault_commit": "1218916",
+    "vault_manifest_sha256": "ab2e316813fa1dc7f01bbd49f866ee67fa3bc14da90781adf62d66d20e643e75",
+    "labeled_at": "2026-08-14",
+    "label_count": 520,
+    "relabel_round": 1
+  },
+  "manifest_match": false
+}
