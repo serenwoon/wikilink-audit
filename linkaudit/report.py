@@ -40,6 +40,7 @@ def build(
     total_bytes: int = 0,
     manifest_sha256: str = "",
     seconds: float = 0.0,
+    in_code: List = (),
 ) -> Dict:
     counts = {"links": total_links, "resolved": 0}
     for reason in REASONS:
@@ -83,7 +84,23 @@ def build(
         "ambiguous": counts["ambiguous"],
         "placeholder_excluded": counts["placeholder_excluded"],
         "markdown_links": counts["markdown_links"],
+        "in_code": len(in_code),
     }
+    # 코드 안에 쓰인 링크. 옵시디언이 렌더링하지 않으므로 위 집계에 안 넣는다.
+    # 대개는 문법 설명 예시지만, 저자가 링크로 의도한 것이 섞여 있을 수 있다.
+    code_rows = sorted(
+        (
+            {
+                "file": link.file,
+                "line": link.line,
+                "col": link.col,
+                "raw": link.raw,
+                "target": link.target,
+            }
+            for link in in_code
+        ),
+        key=lambda row: (row["file"], row["line"], row["col"]),
+    )
     return {
         "schema": SCHEMA,
         "notice": {
@@ -99,6 +116,7 @@ def build(
         },
         "counts": ordered,
         "findings": rows,
+        "in_code": code_rows,
         "timing": {
             "seconds": round(seconds, 3),
             "files_per_second": round(files / seconds, 1) if seconds > 0 else 0.0,
@@ -141,6 +159,7 @@ def to_text(report: Dict) -> str:
         "| 동명중복 | {} |".format(counts["ambiguous"]),
         "| 자리표시자 제외 | {} |".format(counts["placeholder_excluded"]),
         "| 표준 마크다운 링크(세기만 함) | {} |".format(counts["markdown_links"]),
+        "| 코드 안에 쓰인 링크(렌더링 안 됨) | {} |".format(counts.get("in_code", 0)),
         "",
     ]
     if not report["findings"]:
@@ -158,4 +177,34 @@ def to_text(report: Dict) -> str:
             if row["candidates"]:
                 line += "  후보={}".format(", ".join(row["candidates"]))
             out.append(line)
+    append_in_code(out, report)
     return "\n".join(out) + "\n"
+
+
+def append_in_code(out: List[str], report: Dict) -> None:
+    """코드 안 링크를 따로 적는다. 판정하지 않고 자리만 보인다.
+
+    파일이 여럿이면 파일별 건수만 낸다. 전부 보려면 --json 을 쓴다 -- 이
+    목록은 대개 링크 문법을 설명하는 예시라, 다 찍으면 리포트가 그것으로 덮인다.
+    """
+    rows = report.get("in_code") or []
+    if not rows:
+        return
+    by_file: Dict = {}
+    for row in rows:
+        by_file.setdefault(row["file"], []).append(row)
+
+    out += [
+        "",
+        "코드 안에 쓰인 링크 {}건 · 파일 {}편 — 옵시디언은 이것을 링크로 만들지 않는다".format(
+            len(rows), len(by_file)
+        ),
+        "  대개는 링크 문법을 설명하는 예시다. 그런데 줄을 맞추려고 펜스를 열고",
+        "  그 안에 진짜 내비게이션 링크를 적어 둔 자리가 섞여 있다. 눈에는 링크로",
+        "  보이는데 눌러도 안 간다. 어느 쪽인지는 이 도구가 못 가른다.",
+    ]
+    ordered = sorted(by_file.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    for name, group in ordered[:15]:
+        out.append("  {:>4}건  {}  (첫 줄 {})".format(len(group), name, group[0]["line"]))
+    if len(ordered) > 15:
+        out.append("  … 그리고 {}편 더. 전부 보려면 --json".format(len(ordered) - 15))

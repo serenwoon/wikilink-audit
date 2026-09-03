@@ -13,7 +13,7 @@ from pathlib import Path
 from . import manifest as manifest_mod
 from . import out, report
 from .index import VaultIndex
-from .parse import count_markdown_links, parse_links
+from .parse import count_markdown_links, links_in_code, parse_links
 from .resolve import load_placeholders, resolve
 
 DEFAULT_PLACEHOLDERS = Path("labels") / "placeholders.txt"
@@ -76,6 +76,7 @@ def cmd_scan(args) -> int:
             return 2
 
     findings = []
+    in_code = []
     markdown_links = 0
     total_links = 0
     check_anchors = not args.no_heading_check
@@ -85,6 +86,9 @@ def cmd_scan(args) -> int:
         for link in parse_links(text, rel):
             total_links += 1
             findings.append(resolve(link, index, placeholders, check_anchors))
+        # 코드 안 링크는 해석하지 않는다 — 옵시디언이 링크로 만들지 않으니
+        # 「깨졌다」고 말할 수 없다. 자리만 적어 사람이 보게 한다.
+        in_code.extend(links_in_code(text, rel))
     seconds = time.perf_counter() - started
 
     data = report.build(
@@ -97,6 +101,7 @@ def cmd_scan(args) -> int:
         total_bytes=index.total_bytes if args.stats else 0,
         manifest_sha256=manifest_mod.sha256(current),
         seconds=seconds if args.stats else 0.0,
+        in_code=in_code,
     )
 
     if args.json:

@@ -13,7 +13,8 @@
     "missing_block": 1,
     "ambiguous": 2,
     "placeholder_excluded": 2,
-    "markdown_links": 2
+    "markdown_links": 2,
+    "in_code": 0
   },
   "findings": [
     {
@@ -25,7 +26,9 @@
       "heading": "없는 헤딩",
       "block": null,
       "reason": "missing_heading",
-      "candidates": ["notes/target.md"]
+      "candidates": [
+        "notes/target.md"
+      ]
     },
     {
       "file": "index.md",
@@ -36,7 +39,9 @@
       "heading": null,
       "block": "nope",
       "reason": "missing_block",
-      "candidates": ["notes/target.md"]
+      "candidates": [
+        "notes/target.md"
+      ]
     },
     {
       "file": "index.md",
@@ -69,7 +74,10 @@
       "heading": null,
       "block": null,
       "reason": "ambiguous",
-      "candidates": ["archive/dup.md", "notes/dup.md"]
+      "candidates": [
+        "archive/dup.md",
+        "notes/dup.md"
+      ]
     },
     {
       "file": "index.md",
@@ -80,7 +88,10 @@
       "heading": "설계 근거",
       "block": null,
       "reason": "ambiguous",
-      "candidates": ["archive/dup.md", "notes/dup.md"]
+      "candidates": [
+        "archive/dup.md",
+        "notes/dup.md"
+      ]
     },
     {
       "file": "index.md",
@@ -91,7 +102,9 @@
       "heading": "코드블록 안 헤딩",
       "block": null,
       "reason": "missing_heading",
-      "candidates": ["headings-sample.md"]
+      "candidates": [
+        "headings-sample.md"
+      ]
     }
   ]
 }
